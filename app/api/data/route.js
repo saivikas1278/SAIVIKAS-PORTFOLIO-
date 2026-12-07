@@ -1,11 +1,15 @@
 import { NextResponse } from "next/server";
+import { personalData } from "@/utils/data/personal-data";
 
-export async function GET(request) {
-  return NextResponse.json({
-    success: true,
-    message: 'hle!',
-    data: {
-      message: 'Message and email sent successfully!',
-    }
-  }, { status: 200 });
-};
+export async function GET() {
+  return NextResponse.json(
+    {
+      status: "ok",
+      name: personalData.name,
+      designation: personalData.designation,
+      github: personalData.github,
+      linkedIn: personalData.linkedIn,
+    },
+    { status: 200 }
+  );
+}

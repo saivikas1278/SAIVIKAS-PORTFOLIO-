@@ -81,6 +81,7 @@ import dotnetcore from '../app/assets/svg/skills/dotnetcore.svg'
 import kubernetes from '../app/assets/svg/skills/kubernetes.svg'
 import linux from '../app/assets/svg/skills/linux.svg'
 import sqlalchemy from '../app/assets/svg/skills/sqlalchemy.svg'
+import sqlite from '../app/assets/svg/skills/sqlite.svg';
 import fastapi from '../app/assets/svg/skills/fastapi.svg'
 
 
@@ -256,6 +257,8 @@ export const skillsImage = (skill) => {
       return linux;
     case 'sqlalchemy':
       return sqlalchemy;
+    case 'sqlite':
+      return sqlite;
     case 'fastapi':
       return fastapi;
     default:

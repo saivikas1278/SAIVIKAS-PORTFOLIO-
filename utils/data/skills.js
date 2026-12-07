@@ -1,98 +1,81 @@
 export const skillsData = [
-  'React',
-  'Tailwind',
-  'Node JS',
-  'Git',
-  'Python',
-  'Java',
-  'Figma',
-  'Canva'
-]
+  "Python",
+  "JavaScript",
+  "TypeScript",
+  "C",
+  "Java",
+  "Kotlin",
+  "React",
+  "Next JS",
+  "Tailwind",
+  "FastAPI",
+  "Node JS",
+  "PostgreSQL",
+  "MongoDB",
+  "MySQL",
+  "SQLite",
+  "Docker",
+  "Git",
+  "Linux",
+  "Figma",
+  "Canva",
+];
 
-// Choose your skills from below. Make sure it's in the same format and spelled correctly.
-// Couldn't find the required skills? Raise an issue on github at https://github.com/hhhrrrttt222111/developer-portfolio/issues/new
-
-
-// AVAILABLE SKILLS
-
-/* 
-  HTML
-  CSS
-  JS 
-  React
-  Next JS
-  Nuxt JS
-  Node JS
-  Vue
-  Angular
-  Docker
-  Photoshop
-  Illustrator
-  Svelte
-  GCP
-  Azure
-  Fastify
-  Haxe
-  Ionic
-  Markdown
-  Microsoft Office
-  Picsart
-  Sketch
-  Unity
-  WolframAlpha
-  Adobe XD
-  After Effects
-  Bootstrap
-  Bulma
-  CapacitorJs
-  Coffeescript
-  MemSQL
-  C
-  C++
-  C#
-  Python
-  Java
-  Julia
-  Matlab
-  Swift
-  Ruby
-  Kotlin
-  Go
-  PHP
-  Flutter
-  Dart
-  Typescript
-  Swift
-  Git
-  Figma
-  Canva
-  Ubuntu
-  Bootstrap
-  MongoDB
-  Tailwind
-  ViteJS
-  VuetifyJS
-  MySQL
-  PostgreSQL
-  Prisma
-  AWS
-  Firebase
-  Blender
-  Premiere Pro
-  Adobe Audition
-  Deno
-  Django
-  Gimp
-  Graphql
-  Lightroom
-  MaterialUI
-  Nginx
-  Numpy
-  OpenCV
-  Pytorch
-  Selenium
-  Strapi
-  Tensorflow
-  Webex
-  Wordpress
-*/
+export const skillCategories = [
+  {
+    id: "languages",
+    title: "Languages & Core CS",
+    subtitle: "Algorithmic problem-solving & systems foundations",
+    accent: "primary",
+    items: [
+      { name: "Python", iconKey: "Python", note: "DSA, FastAPI, ML" },
+      { name: "JavaScript", iconKey: "JavaScript", note: "ES6+, Async" },
+      { name: "TypeScript", iconKey: "TypeScript", note: "Type-Safe Web" },
+      { name: "C", iconKey: "C", note: "Systems & Pointers" },
+      { name: "Java", iconKey: "Java", note: "OOPs & Backend" },
+      { name: "Kotlin", iconKey: "Kotlin", note: "Jetpack Compose" },
+    ],
+  },
+  {
+    id: "frontend",
+    title: "Frontend & Product UI",
+    subtitle: "High-contrast responsive interfaces & design systems",
+    accent: "secondary",
+    items: [
+      { name: "React", iconKey: "React", note: "SPA & Hooks" },
+      { name: "Next JS", iconKey: "Next JS", note: "SSR & App Router" },
+      { name: "Tailwind", iconKey: "Tailwind", note: "Modern Utility UI" },
+      { name: "ViteJS", iconKey: "ViteJS", note: "Fast Builds" },
+      { name: "Figma", iconKey: "Figma", note: "UI Prototyping" },
+      { name: "Canva", iconKey: "Canva", note: "Visual Assets" },
+    ],
+  },
+  {
+    id: "backend",
+    title: "Backend, AI & RAG",
+    subtitle: "RESTful services, LLM pipelines & vector search",
+    accent: "primary",
+    items: [
+      { name: "FastAPI", iconKey: "FastAPI", note: "Python Async APIs" },
+      { name: "Node JS", iconKey: "Node JS", note: "Express Microservices" },
+      { name: "Gemini / RAG", iconKey: "Python", note: "PyMuPDF + ChromaDB" },
+      { name: "Scikit-Learn", iconKey: "sklearn", note: "XGBoost / SHAP" },
+      { name: "Pandas", iconKey: "Pandas", note: "Data Pipelines" },
+      { name: "NumPy", iconKey: "NumPy", note: "Vector Computing" },
+    ],
+  },
+  {
+    id: "cloud",
+    title: "Databases & DevOps",
+    subtitle: "Relational/NoSQL persistence, containers & delivery",
+    accent: "secondary",
+    items: [
+      { name: "PostgreSQL", iconKey: "PostgreSQL", note: "Supabase & SQL" },
+      { name: "MongoDB", iconKey: "MongoDB", note: "Atlas Clusters" },
+      { name: "SQLite", iconKey: "SQLite", note: "Embedded DB" },
+      { name: "Docker", iconKey: "Docker", note: "Compose & Containers" },
+      { name: "Git", iconKey: "Git", note: "CI/CD & GitHub" },
+      { name: "Linux", iconKey: "Linux", note: "Bash & CLI" },
+    ],
+  },
+];

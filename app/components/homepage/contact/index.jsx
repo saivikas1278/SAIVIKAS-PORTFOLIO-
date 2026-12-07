@@ -1,95 +1,104 @@
-import { personalData } from '@/utils/data/personal-data';
-import Link from 'next/link';
+import { personalData } from "@/utils/data/personal-data";
+import Link from "next/link";
 import { BiLogoLinkedin } from "react-icons/bi";
 import { CiLocationOn } from "react-icons/ci";
-import { FaFacebook, FaStackOverflow } from 'react-icons/fa';
-import { FaXTwitter } from "react-icons/fa6";
 import { IoLogoGithub, IoMdCall } from "react-icons/io";
 import { MdAlternateEmail } from "react-icons/md";
-import ContactForm from './contact-form';
+import { HiOutlineDocumentText } from "react-icons/hi2";
+import ContactForm from "./contact-form";
+import { MotionReveal } from "../../helper/reveal";
 
 export default function ContactSection() {
-  const socialLinks = [
-    { href: personalData.github, icon: <IoLogoGithub size={20} />, label: 'GitHub' },
-    { href: personalData.linkedIn, icon: <BiLogoLinkedin size={20} />, label: 'LinkedIn' },
-    { href: personalData.twitter, icon: <FaXTwitter size={20} />, label: 'Twitter' },
-    { href: personalData.stackOverflow, icon: <FaStackOverflow size={20} />, label: 'Stack Overflow' },
-    { href: personalData.facebook, icon: <FaFacebook size={20} />, label: 'Facebook' },
-  ].filter(({ href }) => Boolean(href));
-
   return (
-    <section id="contact" className="py-12 lg:py-24 relative">
-      {/* Side visual indicator */}
-      <div className="hidden lg:flex flex-col items-center absolute top-24 -right-10 select-none">
-        <span className="text-xs font-mono tracking-widest text-slate-500 uppercase rotate-90 my-8">
-          // direct_uplink
-        </span>
-        <div className="h-24 w-[1px] bg-white/10"></div>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
-        {/* Left Side: Form */}
-        <div className="lg:col-span-7">
-          <ContactForm />
+    <section id="contact" className="py-6 lg:py-12 relative">
+      <MotionReveal>
+        <div className="space-y-1.5 mb-8 text-center">
+          <span className="text-xs font-semibold uppercase tracking-widest text-[#a855f7]">
+            Get In Touch
+          </span>
+          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
+            Let&apos;s Build Something Impactful
+          </h2>
+          <p className="text-sm text-[#a1a1aa] max-w-xl mx-auto">
+            Open to Software Engineer, Python Full-Stack, MERN, and AI Engineering opportunities.
+          </p>
         </div>
+      </MotionReveal>
 
-        {/* Right Side: Information Card */}
-        <div className="lg:col-span-5 w-full flex flex-col gap-6">
-          <div className="glass-card rounded-xl p-6 space-y-6">
-            <h4 className="text-sm font-mono text-primary uppercase tracking-widest">// directory_nodes</h4>
-            
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+        <MotionReveal className="lg:col-span-7">
+          <ContactForm />
+        </MotionReveal>
+
+        <MotionReveal delay={0.1} className="lg:col-span-5 w-full flex flex-col gap-5">
+          <div className="glass-card rounded-3xl p-6 space-y-5">
+            <h4 className="text-xs font-semibold text-[#a855f7] uppercase tracking-widest">
+              Direct Channels
+            </h4>
+
             <div className="space-y-4">
-              <a 
+              <a
                 href={`mailto:${personalData.email}`}
-                className="flex items-center gap-4 text-muted hover:text-white group transition duration-200"
+                className="flex items-center gap-4 text-zinc-300 hover:text-white group transition duration-200"
               >
-                <div className="p-2.5 rounded bg-white/5 border border-white/5 group-hover:border-primary/40 group-hover:bg-primary-glow/10 duration-200 text-primary">
+                <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] group-hover:border-[#a855f7]/50 group-hover:bg-[#a855f7]/15 text-[#e9d5ff] transition-colors">
                   <MdAlternateEmail size={18} />
                 </div>
-                <span className="text-sm font-mono truncate">{personalData.email}</span>
+                <span className="text-sm truncate">{personalData.email}</span>
               </a>
 
               {personalData.phone && (
-                <a 
-                  href={`tel:${personalData.phone}`}
-                  className="flex items-center gap-4 text-muted hover:text-white group transition duration-200"
+                <a
+                  href={`tel:${personalData.phone.replace(/\s+/g, "")}`}
+                  className="flex items-center gap-4 text-zinc-300 hover:text-white group transition duration-200"
                 >
-                  <div className="p-2.5 rounded bg-white/5 border border-white/5 group-hover:border-secondary/40 group-hover:bg-secondary-glow/10 duration-200 text-secondary">
+                  <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] group-hover:border-[#a855f7]/50 group-hover:bg-[#a855f7]/15 text-[#e9d5ff] transition-colors">
                     <IoMdCall size={18} />
                   </div>
-                  <span className="text-sm font-mono">{personalData.phone}</span>
+                  <span className="text-sm">{personalData.phone}</span>
                 </a>
               )}
 
-              <div className="flex items-center gap-4 text-muted">
-                <div className="p-2.5 rounded bg-white/5 border border-white/5 text-slate-400">
+              <div className="flex items-center gap-4 text-zinc-300">
+                <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-[#a1a1aa]">
                   <CiLocationOn size={18} />
                 </div>
-                <span className="text-sm font-mono">{personalData.address}</span>
+                <span className="text-sm">{personalData.address}</span>
               </div>
             </div>
 
-            <hr className="border-white/10" />
+            <div className="h-[1px] bg-white/[0.08]" />
 
-            {/* Social channels */}
             <div className="space-y-3">
-              <h5 className="text-xs font-mono text-slate-500 uppercase tracking-wide">// social_network_relays</h5>
-              <div className="flex flex-wrap gap-3">
-                {socialLinks.map(({ href, icon, label }) => (
-                  <Link
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    className="p-2.5 rounded-lg bg-white/5 border border-white/5 hover:border-primary/40 hover:text-primary hover:scale-105 duration-200 text-muted"
-                    aria-label={label}
-                  >
-                    {icon}
-                  </Link>
-                ))}
+              <h5 className="text-xs font-medium text-[#a1a1aa]">Profiles &amp; Resume</h5>
+              <div className="flex flex-wrap gap-2.5">
+                <Link
+                  href={personalData.github}
+                  target="_blank"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.04] border border-white/[0.08] hover:border-[#a855f7]/50 hover:text-[#e9d5ff] text-xs font-medium text-zinc-200 transition-all"
+                >
+                  <IoLogoGithub size={16} />
+                  <span>GitHub</span>
+                </Link>
+                <Link
+                  href={personalData.linkedIn}
+                  target="_blank"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.04] border border-white/[0.08] hover:border-[#a855f7]/50 hover:text-[#e9d5ff] text-xs font-medium text-zinc-200 transition-all"
+                >
+                  <BiLogoLinkedin size={16} />
+                  <span>LinkedIn</span>
+                </Link>
+                <Link
+                  href="/resume"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#a855f7]/20 border border-[#a855f7]/45 hover:bg-[#a855f7] text-xs font-semibold text-white transition-all"
+                >
+                  <HiOutlineDocumentText size={15} />
+                  <span>Resume</span>
+                </Link>
               </div>
             </div>
           </div>
-        </div>
+        </MotionReveal>
       </div>
     </section>
   );

@@ -1,81 +1,119 @@
 import { personalData } from "@/utils/data/personal-data";
 import Image from "next/image";
+import { RiCpuLine, RiTeamLine, RiSparklingLine } from "react-icons/ri";
+import { MotionReveal } from "../../helper/reveal";
+import TiltCard from "../../helper/tilt-card";
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-12 lg:py-24 relative">
-      {/* Decorative vertical badge */}
-      <div className="hidden lg:flex flex-col items-center absolute top-24 -right-10 select-none">
-        <span className="text-xs font-mono tracking-widest text-slate-500 uppercase rotate-90 my-8">
-          // core_specifications
-        </span>
-        <div className="h-24 w-[1px] bg-white/10"></div>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
-        {/* Left Side: Bio & Avatar */}
-        <div className="lg:col-span-7 space-y-6 order-1">
+    <section id="about" className="py-8 lg:py-12 relative">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
+        <MotionReveal className="lg:col-span-7 flex flex-col justify-between space-y-5">
           <div className="space-y-2">
-            <span className="text-xs font-mono text-primary uppercase tracking-widest">// bios_module</span>
-            <h2 className="text-3xl font-extrabold text-white md:text-4xl">
-              Who I am
+            <span className="text-xs font-mono text-violet-400 uppercase tracking-[0.14em]">
+              {"// engineering_profile"}
+            </span>
+            <h2 className="text-2xl font-extrabold text-white md:text-3xl">
+              Architecting Full-Stack &amp; AI Systems That Ship
             </h2>
           </div>
-          
-          <div className="space-y-4 text-muted text-base md:text-lg leading-relaxed">
-            <p>
-              I am a student at <strong className="text-white font-medium">SRKR Engineering College</strong> pursuing my B.Tech in Computer Science and Information Technology (2023 - 2027). I specialize in architecting complete web solutions, bridging robust backend engines with modern frontend layouts.
-            </p>
-            <p>
-              My approach focuses on writing modular, self-documenting code and leveraging automated scheduling tools. As a natural technical generalist, I love coordinating projects and translating complex problems into clean, high-performance web systems.
-            </p>
-          </div>
-        </div>
 
-        {/* Right Side: Visual Spec Card */}
-        <div className="lg:col-span-5 flex justify-center order-2 w-full">
-          <div className="glass-card rounded-xl p-6 w-full max-w-md space-y-6">
-            <div className="flex items-center gap-4">
-              <div className="relative h-16 w-16 rounded-full overflow-hidden border-2 border-secondary/40 shrink-0">
-                <Image
-                  src={personalData.profile || "/profile.png"}
-                  alt={personalData.name}
-                  fill
-                  className="object-cover"
-                />
+          <p className="text-slate-300 text-sm md:text-base leading-relaxed">
+            Final-year <strong className="text-white">CSIT undergraduate</strong> at{" "}
+            <strong className="text-white">SRKR Engineering College</strong> (CGPA{" "}
+            <span className="text-violet-300 font-mono font-semibold">7.93</span>). I build end-to-end systems combining{" "}
+            <strong className="text-white">Python (FastAPI), React, Next.js, Node.js, and Docker</strong> with RAG pipelines powered by{" "}
+            <strong className="text-white">ChromaDB &amp; Gemini API</strong>—backed by internships at{" "}
+            <strong className="text-white">ExcelR Edtech</strong> and <strong className="text-white">Bhimavaram Digitals</strong>,{" "}
+            <strong className="text-white">Infosys HackWithInfy Round 2</strong> qualification, and{" "}
+            <strong className="text-white">JNTUK 2026 Cricket Finals</strong> leadership as Vice Captain.
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="rounded-xl bg-[#0d0a18] border border-white/[0.08] p-3.5 hover:border-violet-400/40 transition-colors">
+              <div className="flex items-center gap-2 mb-1">
+                <RiCpuLine className="text-violet-400 shrink-0" size={17} />
+                <h3 className="text-xs font-bold text-white">Full-Stack &amp; AI</h3>
               </div>
-              <div>
-                <h3 className="text-white font-bold text-lg">{personalData.name}</h3>
-                <span className="text-xs font-mono text-muted">{personalData.designation}</span>
-              </div>
+              <p className="text-[11px] text-muted leading-relaxed">
+                FastAPI RAG, MERN platforms &amp; Dockerized microservices.
+              </p>
             </div>
-
-            <hr className="border-white/10" />
-
-            <div className="space-y-4 font-mono text-xs text-muted">
-              <div className="flex justify-between items-center">
-                <span>[academic_branch]</span>
-                <span className="text-white">CS & IT</span>
+            <div className="rounded-xl bg-[#0d0a18] border border-white/[0.08] p-3.5 hover:border-violet-400/40 transition-colors">
+              <div className="flex items-center gap-2 mb-1">
+                <RiSparklingLine className="text-fuchsia-400 shrink-0" size={17} />
+                <h3 className="text-xs font-bold text-white">Product &amp; UI</h3>
               </div>
-              <div className="flex justify-between items-center">
-                <span>[current_gpa_status]</span>
-                <span className="text-primary font-bold">Excellent</span>
+              <p className="text-[11px] text-muted leading-relaxed">
+                Tailwind/React interfaces, Figma specs &amp; GenAI workflows.
+              </p>
+            </div>
+            <div className="rounded-xl bg-[#0d0a18] border border-white/[0.08] p-3.5 hover:border-violet-400/40 transition-colors">
+              <div className="flex items-center gap-2 mb-1">
+                <RiTeamLine className="text-indigo-400 shrink-0" size={17} />
+                <h3 className="text-xs font-bold text-white">Team Leadership</h3>
               </div>
-              <div className="flex justify-between items-center">
-                <span>[deployment_focus]</span>
-                <span className="text-white">Full-Stack Apps</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span>[collaboration_style]</span>
-                <span className="text-secondary font-bold">Team Coordinator</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span>[location_ping]</span>
-                <span className="text-white text-right">Bhimavaram, AP</span>
-              </div>
+              <p className="text-[11px] text-muted leading-relaxed">
+                HackWithInfy R2 solver, Sigma Fest &amp; Cricket Vice Captain.
+              </p>
             </div>
           </div>
-        </div>
+        </MotionReveal>
+
+        <MotionReveal delay={0.08} className="lg:col-span-5 w-full">
+          <TiltCard className="h-full">
+            <div className="glass-card rounded-2xl p-5 space-y-4 bg-[#0d0a18]/90 h-full flex flex-col justify-between">
+              <div className="flex items-center gap-3.5">
+                <div className="relative h-12 w-12 rounded-xl overflow-hidden border border-violet-400/45 shrink-0 bg-[#131022]">
+                  <Image
+                    src={personalData.profile || "/profile.png"}
+                    alt={personalData.name}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                <div>
+                  <h3 className="text-white font-bold text-base leading-snug">
+                    {personalData.name}
+                  </h3>
+                  <span className="text-[11px] font-mono text-violet-300">
+                    {personalData.designation}
+                  </span>
+                </div>
+              </div>
+
+              <div className="space-y-2.5 font-mono text-[11px] border-y border-white/[0.08] py-3.5">
+                <div className="flex justify-between items-center gap-2">
+                  <span className="text-slate-400">[college]</span>
+                  <span className="text-white text-right">SRKR Engineering College</span>
+                </div>
+                <div className="flex justify-between items-center gap-2">
+                  <span className="text-slate-400">[academics]</span>
+                  <span className="text-violet-300 font-bold text-right">7.93 CGPA · 958/1000 MPC</span>
+                </div>
+                <div className="flex justify-between items-center gap-2">
+                  <span className="text-slate-400">[internships]</span>
+                  <span className="text-white text-right">ExcelR · Bhimavaram Digitals</span>
+                </div>
+                <div className="flex justify-between items-center gap-2">
+                  <span className="text-slate-400">[location]</span>
+                  <span className="text-white text-right">Bhimavaram, AP, India</span>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5">
+                {["DSA & OOPs", "REST APIs", "TDD", "Docker", "CI/CD"].map((tag) => (
+                  <span
+                    key={tag}
+                    className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.07] text-slate-300"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </TiltCard>
+        </MotionReveal>
       </div>
     </section>
   );

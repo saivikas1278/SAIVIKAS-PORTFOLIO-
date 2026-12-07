@@ -1,16 +1,16 @@
-import { timeConverter } from '@/utils/time-converter';
-import Image from 'next/image';
-import Link from 'next/link';
-import { BsHeartFill } from 'react-icons/bs';
-import { FaCommentAlt } from 'react-icons/fa';
+import { timeConverter } from "@/utils/time-converter";
+import Image from "next/image";
+import Link from "next/link";
+import { BsHeartFill } from "react-icons/bs";
+import { FaCommentAlt } from "react-icons/fa";
 
-const placeholderImage = '/png/placeholder.png';
+const placeholderImage = "/png/placeholder.png";
 
 export default function BlogCard({ blog, priority = false }) {
   return (
-    <div className="glass-card rounded-xl overflow-hidden bg-black/40 border border-white/5 group hover:border-secondary/30 transition-all duration-300 flex flex-col justify-between">
+    <div className="glass-card rounded-3xl overflow-hidden group transition-all duration-300 flex flex-col justify-between">
       <div>
-        <div className="h-44 lg:h-52 w-full cursor-pointer overflow-hidden relative">
+        <div className="h-44 lg:h-52 w-full overflow-hidden relative">
           <Image
             src={blog?.cover_image || placeholderImage}
             height={400}
@@ -20,9 +20,9 @@ export default function BlogCard({ blog, priority = false }) {
             priority={priority}
           />
         </div>
-        
-        <div className="p-5 space-y-3">
-          <div className="flex justify-between items-center text-xs font-mono text-primary">
+
+        <div className="p-5 space-y-2.5">
+          <div className="flex justify-between items-center text-xs font-medium text-violet-300">
             <p>{timeConverter(blog.published_at)}</p>
             <div className="flex items-center gap-3">
               <p className="flex items-center gap-1">
@@ -38,13 +38,13 @@ export default function BlogCard({ blog, priority = false }) {
             </div>
           </div>
 
-          <Link target="_blank" href={blog.url} className="block group-hover:text-primary transition-colors">
+          <Link target="_blank" href={blog.url} className="block group-hover:text-violet-300 transition-colors">
             <h3 className="text-base font-bold text-white leading-snug line-clamp-2">
               {blog.title}
             </h3>
           </Link>
 
-          <p className="text-[10px] font-mono text-slate-500">
+          <p className="text-[11px] text-slate-400">
             {`${blog.reading_time_minutes} Min Read`}
           </p>
 
@@ -53,14 +53,14 @@ export default function BlogCard({ blog, priority = false }) {
           </p>
         </div>
       </div>
-      
+
       <div className="px-5 pb-5 pt-2">
-        <Link 
-          target="_blank" 
+        <Link
+          target="_blank"
           href={blog.url}
-          className="inline-block text-xs font-mono text-secondary hover:text-white transition duration-200"
+          className="inline-block text-xs font-semibold text-violet-300 hover:text-white transition duration-200"
         >
-          Read Article &rarr;
+          Read Article →
         </Link>
       </div>
     </div>

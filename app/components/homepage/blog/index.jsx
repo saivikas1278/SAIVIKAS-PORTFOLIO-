@@ -6,7 +6,7 @@ export default function Blog({ blogs }) {
   return (
     <section id="blogs" className="py-12 lg:py-24 relative">
       <div className="space-y-2 mb-12 text-center">
-        <span className="text-xs font-mono text-secondary uppercase tracking-widest">// publication_feed</span>
+        <span className="text-xs font-mono text-secondary uppercase tracking-widest">{"// publication_feed"}</span>
         <h2 className="text-3xl font-extrabold text-white md:text-4xl">
           Latest Publications
         </h2>

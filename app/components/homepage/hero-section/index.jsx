@@ -2,53 +2,71 @@
 
 import { personalData } from "@/utils/data/personal-data";
 import Link from "next/link";
+import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { BsGithub, BsLinkedin } from "react-icons/bs";
-import { MdDownload } from "react-icons/md";
-import { RiContactsFill, RiTerminalBoxLine, RiBracesFill, RiBookOpenLine } from "react-icons/ri";
+import {
+  HiOutlineDocumentText,
+  HiOutlineClipboardDocument,
+  HiOutlineCheck,
+  HiOutlineCommandLine,
+  HiOutlineSparkles,
+  HiOutlineArrowRight,
+} from "react-icons/hi2";
+import { toast } from "react-toastify";
+import TiltCard from "../../helper/tilt-card";
 
-const TYPING_ROLES = ["Full-Stack Developer", "Software Engineer", "Problem Solver", "CS/IT Student"];
+const TYPING_ROLES = [
+  "Python & Full-Stack Engineer",
+  "AI & RAG Systems Builder",
+  "MERN Stack Developer",
+  "HackWithInfy R2 Qualifier",
+];
 
 export default function HeroSection() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
-  const [activeTab, setActiveTab] = useState("profile"); // profile, education, terminal
-  
-  // Terminal states
+  const [cardMode, setCardMode] = useState("spotlight");
+  const [copied, setCopied] = useState(false);
+
   const [cmdInput, setCmdInput] = useState("");
   const [terminalHistory, setTerminalHistory] = useState([
-    { text: "Welcome to Sai Vikas's interactive shell v1.0.0", type: "system" },
-    { text: "Type 'help' to see all available commands.", type: "system" }
+    { text: "saivikas-os v2.0 — interactive shell", type: "system" },
+    { text: "Type 'help' for commands (skills, projects, awards...).", type: "system" },
   ]);
   const terminalBottomRef = useRef(null);
   const terminalInputRef = useRef(null);
-
-  // Mouse spotlight glow coordinates
   const containerRef = useRef(null);
-  const [coords, setCoords] = useState({ x: 0, y: 0 });
 
   const handleMouseMove = (e) => {
     if (containerRef.current) {
       const rect = containerRef.current.getBoundingClientRect();
-      setCoords({
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top,
-      });
+      containerRef.current.style.setProperty("--x", `${e.clientX - rect.left}px`);
+      containerRef.current.style.setProperty("--y", `${e.clientY - rect.top}px`);
     }
   };
 
-  // Typing animation loop
+  const handleCopyEmail = () => {
+    navigator.clipboard?.writeText(personalData.email);
+    setCopied(true);
+    toast.success("Email copied to clipboard!");
+    setTimeout(() => setCopied(false), 2000);
+  };
+
   useEffect(() => {
     let timer;
     const currentRole = TYPING_ROLES[roleIndex];
-    const typingSpeed = isDeleting ? 40 : 80;
+    const typingSpeed = isDeleting ? 35 : 70;
 
     if (!isDeleting && displayedText === currentRole) {
-      timer = setTimeout(() => setIsDeleting(true), 1500);
+      timer = setTimeout(() => setIsDeleting(true), 1600);
     } else if (isDeleting && displayedText === "") {
-      setIsDeleting(false);
-      setRoleIndex((prev) => (prev + 1) % TYPING_ROLES.length);
+      timer = setTimeout(() => {
+        setIsDeleting(false);
+        setRoleIndex((prev) => (prev + 1) % TYPING_ROLES.length);
+      }, 150);
     } else {
       timer = setTimeout(() => {
         setDisplayedText(
@@ -62,273 +80,355 @@ export default function HeroSection() {
     return () => clearTimeout(timer);
   }, [displayedText, isDeleting, roleIndex]);
 
-  // Scroll terminal to bottom
   useEffect(() => {
     if (terminalBottomRef.current) {
       terminalBottomRef.current.scrollIntoView({ behavior: "smooth" });
     }
   }, [terminalHistory]);
 
-  const focusTerminal = () => {
-    if (terminalInputRef.current) {
-      terminalInputRef.current.focus();
-    }
-  };
-
   const handleTerminalSubmit = (e) => {
     e.preventDefault();
     const cleanCmd = cmdInput.trim().toLowerCase();
     if (!cleanCmd) return;
 
-    const newHistory = [...terminalHistory, { text: `guest@saivikas:~$ ${cmdInput}`, type: "command" }];
+    const newHistory = [
+      ...terminalHistory,
+      { text: `$ ${cmdInput}`, type: "command" },
+    ];
 
     switch (cleanCmd) {
       case "help":
         newHistory.push({
-          text: `Available commands:\n  about     - Core developer overview\n  skills    - Major technical skills list\n  projects  - Featured systems details\n  education - College & degree specs\n  clear     - Wipe console history\n  secret    - Execute secret sub-program`,
-          type: "output"
+          text: "Commands: about · experience · skills · projects · awards · education · contact · clear",
+          type: "output",
+        });
+        break;
+      case "experience":
+        newHistory.push({
+          text: "1. Full Stack Web Dev Intern @ ExcelR Edtech (May–Jul 2026)\n2. Video Graphic Designer @ Bhimavaram Digitals (Jul 2025–Jan 2026)\n3. Full-Stack Lead @ Smart Timetable System (2024–Present)",
+          type: "output",
+        });
+        break;
+      case "contact":
+        newHistory.push({
+          text: `${personalData.email} | github.com/saivikas1278`,
+          type: "output",
         });
         break;
       case "about":
         newHistory.push({
-          text: `Technical generalist combining full-stack development skills with a proven track record in strategic campaign execution and team leadership. Adept at managing projects and driving collaborative tech initiatives from concept to delivery.`,
-          type: "output"
+          text: "Cheepu Sai Vikas — B.Tech CSIT '27 (7.93 CGPA). Building FastAPI + RAG AI & MERN apps.",
+          type: "output",
         });
         break;
       case "skills":
         newHistory.push({
-          text: `Languages & Frameworks:\n  • React.js, Next.js, TailwindCSS\n  • Node.js, Express\n  • Python, Java, JavaScript\n  • Git, Figma, Canva`,
-          type: "output"
+          text: "Python, FastAPI, React, Next.js, Node.js, TypeScript, ChromaDB, Gemini AI, Docker, MongoDB, PostgreSQL",
+          type: "output",
         });
         break;
       case "projects":
         newHistory.push({
-          text: `1. Cricket Funds & Expenses Tracker (React, Express, Supabase)\n2. Smart Timetable Scheduling System (TypeScript, Python, ILP Solver)\n3. My Digital Diary (Node, Express, HTML/CSS)`,
-          type: "output"
+          text: "1. AI PDF Study Assistant (RAG)\n2. Eclipsera Premium E-Commerce\n3. Sports Asset & Finance Manager\n4. Explainable ML Task Allocator",
+          type: "output",
+        });
+        break;
+      case "awards":
+      case "achievements":
+        newHistory.push({
+          text: "HackWithInfy R2 Qualifier · TCS CodeVita S13 · JNTUK Cricket '26 Finalist (VC)",
+          type: "output",
         });
         break;
       case "education":
         newHistory.push({
-          text: `B.Tech in Computer Science and Information Technology\nSRKR Engineering College, Bhimavaram (2023 - 2027)`,
-          type: "output"
+          text: "SRKR B.Tech CSIT (7.93 CGPA) · Tirumala MPC (958/1000)",
+          type: "output",
         });
         break;
       case "clear":
         setTerminalHistory([]);
         setCmdInput("");
         return;
-      case "secret":
-        newHistory.push({
-          text: `  /\\_/\\  \n ( o.o ) ~ Meow! Welcome to Antigravity CLI easter egg!\n  > ^ <  `,
-          type: "output"
-        });
-        break;
       default:
-        newHistory.push({
-          text: `bash: command not found: ${cleanCmd}. Type 'help' for options.`,
-          type: "error"
-        });
+        newHistory.push({ text: `Unknown: ${cleanCmd}. Try 'help'.`, type: "error" });
     }
 
     setTerminalHistory(newHistory);
     setCmdInput("");
   };
 
-  const socialLinks = [
-    { href: personalData.github, icon: <BsGithub size={24} />, label: "GitHub" },
-    { href: personalData.linkedIn, icon: <BsLinkedin size={24} />, label: "LinkedIn" },
-  ].filter(({ href }) => Boolean(href));
-
   return (
-    <section 
+    <section
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      className="spotlight-container relative flex flex-col items-center justify-between py-12 lg:py-24"
+      className="spotlight-container relative pt-3 pb-6 lg:py-10"
     >
-      <div 
-        className="spotlight-glow"
-        style={{
-          "--x": `${coords.x}px`,
-          "--y": `${coords.y}px`,
-        }}
-      />
+      <div className="spotlight-glow" />
 
-      <div className="grid grid-cols-1 items-center lg:grid-cols-12 gap-12 w-full">
-        {/* Text Area */}
-        <div className="lg:col-span-7 flex flex-col items-start justify-center order-1">
-          <span className="text-xs font-mono uppercase tracking-widest text-primary mb-3 bg-primary-glow px-3 py-1 rounded-full border border-primary/20">
-            System status: active
-          </span>
-          <h1 className="text-4xl font-extrabold leading-tight text-white md:text-5xl lg:text-6xl mb-6">
-            Hi, I'm <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">{personalData.name}</span>
-            <br />
-            I'm a <span className="text-secondary min-h-[3rem] inline-block">{displayedText}<span className="blink"></span></span>
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+        {/* LEFT COLUMN */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: "spring", stiffness: 250, damping: 24 }}
+          className="lg:col-span-7 flex flex-col items-center text-center lg:items-start lg:text-left"
+        >
+          {/* Mobile Spinning Halo Avatar */}
+          <div className="relative mb-4 lg:hidden">
+            <div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-[#a855f7] via-[#e9d5ff] to-[#9333ea] animate-spin-slow blur-[2px] opacity-90" />
+            <div className="relative h-20 w-20 rounded-full overflow-hidden border-2 border-[#07060b] bg-[#12101b]">
+              <Image
+                src={personalData.profile || "/profile.png"}
+                alt={personalData.name}
+                fill
+                className="object-cover"
+              />
+            </div>
+          </div>
+
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-[#e9d5ff] mb-3.5 bg-[#a855f7]/12 px-3.5 py-1.5 rounded-full border border-[#a855f7]/30">
+            <HiOutlineSparkles size={14} className="text-[#a855f7]" />
+            <span>Open to Full-Stack &amp; AI Engineer Roles · Class of 2027</span>
+          </div>
+
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-extrabold leading-[1.03] text-white mb-3">
+            Cheepu{" "}
+            <span className="animate-gradient-text bg-gradient-to-r from-white via-[#e9d5ff] to-[#a855f7] bg-clip-text text-transparent">
+              Sai Vikas
+            </span>
           </h1>
 
-          <p className="text-muted text-base md:text-lg mb-8 leading-relaxed max-w-xl">
-            {personalData.description}
+          <div className="text-base sm:text-xl lg:text-2xl font-semibold text-[#e9d5ff]/90 mb-4 min-h-[1.75rem]">
+            <span>{displayedText}</span>
+            <span className="blink ml-0.5" />
+          </div>
+
+          <p className="text-[#a1a1aa] text-sm md:text-base mb-6 leading-relaxed max-w-xl">
+            Engineering scalable <strong className="text-white font-semibold">Python (FastAPI)</strong>,{" "}
+            <strong className="text-white font-semibold">RAG AI</strong>, and{" "}
+            <strong className="text-white font-semibold">MERN Stack</strong> applications. Infosys HackWithInfy Round 2 qualifier &amp; JNTUK Cricket Finalist Vice Captain.
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 mb-8">
-            <Link href="#contact" className="relative group">
-              <div className="absolute -inset-0.5 bg-gradient-to-r from-secondary to-primary rounded-full blur opacity-60 group-hover:opacity-100 transition duration-300"></div>
-              <button className="relative px-8 py-3.5 bg-bg-base hover:bg-bg-base/80 rounded-full text-sm font-semibold uppercase tracking-wider text-white flex items-center gap-2 transition duration-200">
-                <span>Contact me</span>
-                <RiContactsFill size={18} className="text-primary" />
-              </button>
-            </Link>
-
-            {personalData.resume && (
-              <a 
-                href={personalData.resume}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-8 py-3.5 rounded-full border border-white/10 hover:border-secondary/40 bg-white/5 hover:bg-secondary-glow text-sm font-semibold uppercase tracking-wider text-white flex items-center gap-2 transition-all duration-300"
+          {/* Compact Primary CTAs */}
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-5 w-full sm:w-auto">
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }}>
+              <Link
+                href="#contact"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#a855f7] hover:bg-[#9333ea] text-white text-sm font-semibold transition-all shadow-[0_8px_30px_-6px_rgba(168,85,247,0.7)]"
               >
-                <span>Get Resume</span>
-                <MdDownload size={18} className="text-secondary" />
-              </a>
-            )}
+                <span>Let&apos;s Collaborate</span>
+                <HiOutlineArrowRight size={15} />
+              </Link>
+            </motion.div>
+
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }}>
+              <Link
+                href="/resume"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/[0.14] hover:border-[#a855f7]/60 bg-[#12101b] hover:bg-[#a855f7]/12 text-sm font-semibold text-white transition-all"
+              >
+                <HiOutlineDocumentText size={16} className="text-[#e9d5ff]" />
+                <span>Resume PDF</span>
+              </Link>
+            </motion.div>
           </div>
 
-          <div className="flex items-center gap-4">
-            <span className="text-xs font-mono text-muted uppercase tracking-wider">Social portals:</span>
-            {socialLinks.map(({ href, icon, label }) => (
-              <Link
-                key={label}
-                href={href}
-                target="_blank"
-                className="p-2.5 rounded-full glass-card hover:text-primary hover:border-primary/40 hover:scale-110 duration-300 text-muted"
-                aria-label={label}
-              >
-                {icon}
-              </Link>
+          {/* Mobile Compact 2x2 Stats */}
+          <div className="grid grid-cols-2 gap-2.5 w-full max-w-sm lg:hidden mb-4">
+            {personalData.highlights.map((item) => (
+              <div key={item.label} className="glass-card rounded-xl px-3 py-2.5 text-left">
+                <div className="text-base font-bold text-white">{item.value}</div>
+                <div className="text-[11px] text-[#e9d5ff] font-medium">{item.label}</div>
+              </div>
             ))}
           </div>
-        </div>
 
-        {/* IDE & CLI Mock Card */}
-        <div className="lg:col-span-5 w-full order-2">
-          <div className="glass-card rounded-xl overflow-hidden shadow-2xl border-white/10 flex flex-col h-[400px]">
-            {/* Header / Tabs */}
-            <div className="bg-black/40 border-b border-white/10 px-4 py-3 flex items-center justify-between">
-              <div className="hidden sm:flex items-center gap-1.5">
-                <div className="h-3 w-3 rounded-full bg-red-500/70"></div>
-                <div className="h-3 w-3 rounded-full bg-amber-500/70"></div>
-                <div className="h-3 w-3 rounded-full bg-emerald-500/70"></div>
-              </div>
-
-              <div className="flex gap-1.5 sm:gap-2 w-full sm:w-auto justify-between sm:justify-end">
-                <button
-                  onClick={() => setActiveTab("profile")}
-                  className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono transition-all ${
-                    activeTab === "profile" 
-                      ? "bg-white/10 text-white border border-white/10" 
-                      : "text-muted hover:text-white"
-                  }`}
-                >
-                  <RiBracesFill size={12} className="text-amber-400 hidden xs:inline" />
-                  <span>Profile.json</span>
-                </button>
-                <button
-                  onClick={() => setActiveTab("education")}
-                  className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono transition-all ${
-                    activeTab === "education" 
-                      ? "bg-white/10 text-white border border-white/10" 
-                      : "text-muted hover:text-white"
-                  }`}
-                >
-                  <RiBookOpenLine size={12} className="text-secondary hidden xs:inline" />
-                  <span>College.json</span>
-                </button>
-                <button
-                  onClick={() => setActiveTab("terminal")}
-                  className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono transition-all ${
-                    activeTab === "terminal" 
-                      ? "bg-white/10 text-white border border-white/10" 
-                      : "text-muted hover:text-white"
-                  }`}
-                >
-                  <RiTerminalBoxLine size={12} className="text-primary hidden xs:inline" />
-                  <span>terminal.sh</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Editor Screen */}
-            <div className="flex-1 p-4 overflow-y-auto bg-black/20 text-xs md:text-sm font-mono leading-relaxed">
-              {activeTab === "profile" && (
-                <div className="text-muted">
-                  <p><span className="text-secondary">const</span> <span className="text-white">developer</span> = <span className="text-amber-300">{`{`}</span></p>
-                  <p className="pl-4"><span className="text-white">name:</span> <span className="text-emerald-400">"{personalData.name}"</span>,</p>
-                  <p className="pl-4"><span className="text-white">title:</span> <span className="text-emerald-400">"{personalData.designation}"</span>,</p>
-                  <p className="pl-4"><span className="text-white">stack:</span> <span className="text-amber-300">[</span></p>
-                  <p className="pl-8 text-emerald-400">"React", "Next.js", "Node.js", "Express",</p>
-                  <p className="pl-8 text-emerald-400">"Python", "Java", "TailwindCSS", "Git"</p>
-                  <p className="pl-4"><span className="text-amber-300">]</span>,</p>
-                  <p className="pl-4"><span className="text-white">status:</span> <span className="text-emerald-400">"academic_senior"</span>,</p>
-                  <p className="pl-4"><span className="text-white">availability:</span> <span className="text-secondary">true</span></p>
-                  <p><span className="text-amber-300">{`}`}</span>;</p>
-                </div>
+          {/* Quick Links */}
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+            <Link
+              href={personalData.github}
+              target="_blank"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#12101b] border border-white/[0.08] hover:border-[#a855f7]/50 hover:text-[#e9d5ff] text-xs font-medium text-[#a1a1aa] transition-all"
+            >
+              <BsGithub size={14} />
+              <span>GitHub</span>
+            </Link>
+            <Link
+              href={personalData.linkedIn}
+              target="_blank"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#12101b] border border-white/[0.08] hover:border-[#a855f7]/50 hover:text-[#e9d5ff] text-xs font-medium text-[#a1a1aa] transition-all"
+            >
+              <BsLinkedin size={14} />
+              <span>LinkedIn</span>
+            </Link>
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#12101b] border border-white/[0.08] hover:border-[#a855f7]/50 hover:text-[#e9d5ff] text-xs font-medium text-[#a1a1aa] transition-all cursor-pointer"
+            >
+              {copied ? (
+                <HiOutlineCheck size={14} className="text-[#a855f7]" />
+              ) : (
+                <HiOutlineClipboardDocument size={14} />
               )}
-
-              {activeTab === "education" && (
-                <div className="text-muted">
-                  <p><span className="text-secondary">const</span> <span className="text-white">education</span> = <span className="text-amber-300">{`{`}</span></p>
-                  <p className="pl-4"><span className="text-white">degree:</span> <span className="text-emerald-400">"B.Tech in CS & IT"</span>,</p>
-                  <p className="pl-4"><span className="text-white">college:</span> <span className="text-emerald-400">"SRKR Engineering College"</span>,</p>
-                  <p className="pl-4"><span className="text-white">location:</span> <span className="text-emerald-400">"Bhimavaram, AP, India"</span>,</p>
-                  <p className="pl-4"><span className="text-white">duration:</span> <span className="text-emerald-400">"2023 - 2027"</span>,</p>
-                  <p className="pl-4"><span className="text-white">academicFocus:</span> <span className="text-emerald-400">"Full-Stack Dev & Project Coordination"</span></p>
-                  <p><span className="text-amber-300">{`}`}</span>;</p>
-                </div>
-              )}
-
-              {activeTab === "terminal" && (
-                <div 
-                  className="h-full flex flex-col text-slate-300 cursor-text"
-                  onClick={focusTerminal}
-                >
-                  <div className="flex-1 overflow-y-auto space-y-1.5 pb-2">
-                    {terminalHistory.map((item, idx) => (
-                      <div 
-                        key={idx} 
-                        className={`whitespace-pre-wrap ${
-                          item.type === "command" 
-                            ? "text-white font-semibold" 
-                            : item.type === "error" 
-                              ? "text-red-400" 
-                              : item.type === "system" 
-                                ? "text-slate-500" 
-                                : "text-primary"
-                        }`}
-                      >
-                        {item.text}
-                      </div>
-                    ))}
-                    <div ref={terminalBottomRef} />
-                  </div>
-                  
-                  <form onSubmit={handleTerminalSubmit} className="flex items-center border-t border-white/5 pt-2">
-                    <span className="text-secondary mr-2 shrink-0">guest@saivikas:~$</span>
-                    <input
-                      ref={terminalInputRef}
-                      type="text"
-                      value={cmdInput}
-                      onChange={(e) => setCmdInput(e.target.value)}
-                      className="bg-transparent border-none outline-none text-white flex-1 min-w-0 font-mono text-xs md:text-sm"
-                      autoFocus={activeTab === "terminal"}
-                      autoComplete="off"
-                      autoCorrect="off"
-                      autoCapitalize="off"
-                      spellCheck="false"
-                    />
-                  </form>
-                </div>
-              )}
-            </div>
+              <span>{copied ? "Copied Email" : personalData.email}</span>
+            </button>
           </div>
-        </div>
+        </motion.div>
+
+        {/* RIGHT COLUMN (Desktop 3D Spotlight Card) */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ type: "spring", stiffness: 220, damping: 24, delay: 0.08 }}
+          className="hidden lg:block lg:col-span-5 w-full relative"
+        >
+          <TiltCard>
+            <div className="absolute -inset-3 rounded-3xl bg-[#a855f7]/18 blur-2xl pointer-events-none" />
+            <div className="relative glass-card rounded-3xl p-5 flex flex-col justify-between h-[390px] overflow-hidden">
+              <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/[0.08]">
+                <div className="flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#a855f7] animate-pulse" />
+                  <span className="text-xs font-semibold text-zinc-200">
+                    Developer Spotlight
+                  </span>
+                </div>
+
+                <div className="inline-flex p-0.5 rounded-full bg-[#07060b] border border-white/[0.1]">
+                  <button
+                    onClick={() => setCardMode("spotlight")}
+                    className={`px-3 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer ${
+                      cardMode === "spotlight"
+                        ? "bg-[#a855f7] text-white"
+                        : "text-[#a1a1aa] hover:text-white"
+                    }`}
+                  >
+                    Overview
+                  </button>
+                  <button
+                    onClick={() => setCardMode("shell")}
+                    className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer ${
+                      cardMode === "shell"
+                        ? "bg-[#a855f7] text-white"
+                        : "text-[#a1a1aa] hover:text-white"
+                    }`}
+                  >
+                    <HiOutlineCommandLine size={12} />
+                    <span>Shell</span>
+                  </button>
+                </div>
+              </div>
+
+              <AnimatePresence mode="wait">
+                {cardMode === "spotlight" ? (
+                  <motion.div
+                    key="spotlight"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.18 }}
+                    className="flex-1 flex flex-col justify-between pt-4"
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className="relative shrink-0">
+                        <div className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-[#a855f7] via-[#e9d5ff] to-[#9333ea] animate-spin-slow blur-[2px] opacity-80" />
+                        <div className="relative h-16 w-16 rounded-2xl overflow-hidden border-2 border-[#07060b] bg-[#12101b]">
+                          <Image
+                            src={personalData.profile || "/profile.png"}
+                            alt={personalData.name}
+                            fill
+                            className="object-cover"
+                          />
+                        </div>
+                      </div>
+                      <div>
+                        <h3 className="text-lg font-bold text-white leading-tight">
+                          {personalData.name}
+                        </h3>
+                        <p className="text-xs text-[#e9d5ff] font-medium mt-0.5">
+                          Python, AI &amp; Full-Stack Engineer
+                        </p>
+                        <p className="text-[11px] text-[#a1a1aa] mt-0.5">
+                          SRKR Engineering College · Bhimavaram
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2.5 my-3">
+                      {personalData.highlights.map((item) => (
+                        <div
+                          key={item.label}
+                          className="rounded-xl bg-white/[0.03] border border-white/[0.07] px-3.5 py-2.5"
+                        >
+                          <div className="text-lg font-bold text-white leading-tight">
+                            {item.value}
+                          </div>
+                          <div className="text-[11px] text-[#e9d5ff] font-medium">
+                            {item.label}
+                          </div>
+                          <div className="text-[10px] text-[#a1a1aa]">{item.sub}</div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="flex items-center justify-between text-[11px] text-[#a1a1aa] pt-2 border-t border-white/[0.07]">
+                      <span>Press ⌘K for quick navigation</span>
+                      <span className="text-[#e9d5ff] font-medium">Ready to Ship</span>
+                    </div>
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="shell"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.18 }}
+                    className="flex-1 flex flex-col pt-3 font-mono text-xs overflow-hidden"
+                    onClick={() => terminalInputRef.current?.focus()}
+                  >
+                    <div className="flex-1 overflow-y-auto space-y-1.5 pb-2">
+                      {terminalHistory.map((item, idx) => (
+                        <div
+                          key={idx}
+                          className={`whitespace-pre-wrap ${
+                            item.type === "command"
+                              ? "text-white font-semibold"
+                              : item.type === "error"
+                              ? "text-rose-400"
+                              : item.type === "system"
+                              ? "text-zinc-500"
+                              : "text-[#e9d5ff]"
+                          }`}
+                        >
+                          {item.text}
+                        </div>
+                      ))}
+                      <div ref={terminalBottomRef} />
+                    </div>
+
+                    <form
+                      onSubmit={handleTerminalSubmit}
+                      className="flex items-center border-t border-white/[0.08] pt-2.5"
+                    >
+                      <span className="text-[#a855f7] mr-2 shrink-0">$</span>
+                      <input
+                        ref={terminalInputRef}
+                        type="text"
+                        value={cmdInput}
+                        onChange={(e) => setCmdInput(e.target.value)}
+                        placeholder="help, skills, projects..."
+                        className="bg-transparent border-none outline-none text-white flex-1 min-w-0 font-mono text-xs placeholder:text-zinc-600"
+                        autoFocus
+                        autoComplete="off"
+                        spellCheck="false"
+                      />
+                    </form>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </TiltCard>
+        </motion.div>
       </div>
     </section>
   );

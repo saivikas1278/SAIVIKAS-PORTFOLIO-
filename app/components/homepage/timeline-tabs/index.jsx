@@ -35,7 +35,7 @@ export default function TimelineTabs() {
 
       {/* Header */}
       <div className="space-y-2 mb-8 text-center">
-        <span className="text-xs font-mono text-secondary uppercase tracking-widest">// professional_chronology</span>
+        <span className="text-xs font-mono text-secondary uppercase tracking-widest">{"// professional_chronology"}</span>
         <h2 className="text-3xl font-extrabold text-white md:text-4xl">
           History & Milestones
         </h2>

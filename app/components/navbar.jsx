@@ -3,37 +3,42 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { IoMenu, IoClose } from "react-icons/io5";
+import { HiOutlineDocumentText, HiOutlineMagnifyingGlass } from "react-icons/hi2";
+import CommandPalette from "./command-palette";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
 
-  // Handle scroll to add background to navbar
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Intersection Observer for highlighting sections
   useEffect(() => {
-    const sections = ["about", "experience", "skills", "projects", "education", "certifications"];
-    const observerOptions = {
-      root: null,
-      rootMargin: "-30% 0px -50% 0px", // triggers when section is in the middle viewport area
-      threshold: 0.1,
+    const handleKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
     };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, []);
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
-        }
-      });
-    }, observerOptions);
+  useEffect(() => {
+    const sections = ["hub", "skills", "projects", "certifications", "github", "contact"];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        });
+      },
+      { root: null, rootMargin: "-30% 0px -50% 0px", threshold: 0.1 }
+    );
 
     sections.forEach((id) => {
       const el = document.getElementById(id);
@@ -44,44 +49,43 @@ function Navbar() {
   }, []);
 
   const navLinks = [
-    { label: "ABOUT", href: "/#about", id: "about" },
-    { label: "MILESTONES", href: "/#experience", id: "experience" },
-    { label: "SKILLS", href: "/#skills", id: "skills" },
-    { label: "PROJECTS", href: "/#projects", id: "projects" },
-    { label: "EDUCATION", href: "/#education", id: "education" },
-    { label: "CERTIFICATIONS", href: "/#certifications", id: "certifications" },
-    { label: "BLOGS", href: "/blog", id: "blogs" },
+    { label: "Profile & Work", href: "/#hub", id: "hub" },
+    { label: "Skills", href: "/#skills", id: "skills" },
+    { label: "Projects", href: "/#projects", id: "projects" },
+    { label: "Honors", href: "/#certifications", id: "certifications" },
+    { label: "Contact", href: "/#contact", id: "contact" },
   ];
 
   return (
     <>
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled 
-          ? "bg-bg-base/80 backdrop-blur-md border-b border-border-glow shadow-lg py-3" 
-          : "bg-transparent py-5"
-      }`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <div className="flex-shrink-0">
-              <Link
-                href="/"
-                className="text-primary text-xl sm:text-2xl font-bold tracking-wider hover:opacity-90 transition-opacity whitespace-nowrap"
-              >
-                CHEEPU SAI VIKAS
-              </Link>
-            </div>
+      <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-3 sm:px-6 pt-3 pointer-events-none no-print">
+        <nav
+          className={`pointer-events-auto transition-all duration-300 w-full ${
+            scrolled
+              ? "max-w-5xl rounded-full bg-[#12101b]/90 backdrop-blur-2xl border border-white/[0.1] px-4 sm:px-6 py-2 shadow-[0_12px_40px_-10px_rgba(168,85,247,0.28)]"
+              : "max-w-[90rem] rounded-2xl bg-transparent px-2 sm:px-4 py-2.5"
+          }`}
+        >
+          <div className="flex items-center justify-between h-11">
+            <Link href="/" className="group flex items-center gap-2.5 whitespace-nowrap">
+              <span className="h-8 w-8 rounded-full bg-[#a855f7] flex items-center justify-center text-xs font-bold text-white shadow-[0_0_20px_-2px_rgba(168,85,247,0.65)] group-hover:scale-105 transition-transform">
+                SV
+              </span>
+              <span className="font-display text-white text-sm sm:text-base font-bold tracking-tight group-hover:text-[#e9d5ff] transition-colors">
+                Sai Vikas
+              </span>
+            </Link>
 
-            {/* Desktop Navbar */}
-            <div className="hidden md:block">
-              <ul className="flex items-center space-x-2">
+            <div className="hidden lg:flex items-center gap-1">
+              <ul className="flex items-center">
                 {navLinks.map((link) => (
                   <li key={link.id}>
                     <Link
                       href={link.href}
-                      className={`nav-link px-4 py-2 text-sm font-medium tracking-wide no-underline transition-colors duration-300 ${
+                      className={`nav-link px-3.5 py-2 text-[13px] font-medium no-underline transition-colors duration-200 ${
                         activeSection === link.id
-                          ? "text-primary font-semibold nav-link-active"
-                          : "text-white hover:text-primary"
+                          ? "text-[#e9d5ff] font-semibold nav-link-active"
+                          : "text-[#a1a1aa] hover:text-white"
                       }`}
                     >
                       {link.label}
@@ -89,68 +93,107 @@ function Navbar() {
                   </li>
                 ))}
               </ul>
+
+              <button
+                onClick={() => setPaletteOpen(true)}
+                className="ml-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.09] hover:border-[#a855f7]/50 text-[#a1a1aa] hover:text-white text-xs transition-all cursor-pointer"
+                title="Quick Command Palette (Ctrl+K)"
+              >
+                <HiOutlineMagnifyingGlass size={13} className="text-[#a855f7]" />
+                <span className="text-[11px]">⌘K</span>
+              </button>
+
+              <Link
+                href="/resume"
+                className="ml-1.5 flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#a855f7] hover:bg-[#9333ea] text-white text-xs font-semibold transition-all duration-200 active:scale-95 shadow-[0_0_20px_-4px_rgba(168,85,247,0.65)]"
+              >
+                <HiOutlineDocumentText size={14} />
+                <span>Resume</span>
+              </Link>
             </div>
 
-            {/* Hamburger Button */}
-            <div className="md:hidden">
+            <div className="lg:hidden flex items-center gap-2">
+              <button
+                onClick={() => setPaletteOpen(true)}
+                className="p-2 rounded-full bg-white/[0.05] border border-white/[0.09] text-[#e9d5ff] cursor-pointer"
+                aria-label="Search"
+              >
+                <HiOutlineMagnifyingGlass size={15} />
+              </button>
+              <Link
+                href="/resume"
+                className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#a855f7] text-white text-[11px] font-semibold"
+              >
+                <HiOutlineDocumentText size={13} />
+                <span>CV</span>
+              </Link>
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="text-white hover:text-primary p-2 focus:outline-none transition-colors"
+                className="text-zinc-200 hover:text-[#e9d5ff] p-1.5 focus:outline-none cursor-pointer"
                 aria-label="Toggle menu"
               >
-                {isOpen ? <IoClose size={26} /> : <IoMenu size={26} />}
+                {isOpen ? <IoClose size={22} /> : <IoMenu size={22} />}
               </button>
             </div>
           </div>
-        </div>
-      </nav>
+        </nav>
+      </header>
 
-      {/* Spacer to push content below fixed nav */}
-      <div className="h-20" />
+      <div className="h-18 no-print" />
 
-      {/* Mobile Drawer Overlay */}
       {isOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm md:hidden"
+          className="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm lg:hidden"
           onClick={() => setIsOpen(false)}
         />
       )}
 
-      {/* Mobile Drawer */}
       <div
-        className={`fixed inset-y-0 right-0 z-50 w-full max-w-xs bg-bg-card/95 backdrop-blur-xl border-l border-border-glow p-6 transition-transform duration-300 ease-in-out md:hidden ${
+        className={`fixed inset-y-0 right-0 z-50 w-full max-w-xs bg-[#12101b]/98 backdrop-blur-2xl border-l border-white/[0.08] p-6 transition-transform duration-300 ease-in-out lg:hidden ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <div className="flex items-center justify-between mb-8">
-          <span className="text-primary text-xl font-bold tracking-wider">MENU</span>
+        <div className="flex items-center justify-between mb-8 pb-4 border-b border-white/[0.08]">
+          <span className="font-display text-[#e9d5ff] text-base font-bold">Menu</span>
           <button
             onClick={() => setIsOpen(false)}
-            className="text-white hover:text-primary p-1 focus:outline-none transition-colors"
+            className="text-[#a1a1aa] hover:text-white p-1 cursor-pointer"
             aria-label="Close menu"
           >
-            <IoClose size={26} />
+            <IoClose size={24} />
           </button>
         </div>
 
-        <ul className="flex flex-col space-y-6">
+        <ul className="flex flex-col space-y-5">
           {navLinks.map((link) => (
             <li key={link.id}>
               <Link
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className={`block text-lg font-medium tracking-wide transition-colors duration-300 ${
+                className={`block text-base font-medium transition-colors duration-200 ${
                   activeSection === link.id
-                    ? "text-primary font-semibold pl-2 border-l-2 border-primary"
-                    : "text-white hover:text-primary"
+                    ? "text-[#e9d5ff] font-semibold pl-3 border-l-2 border-[#a855f7]"
+                    : "text-[#a1a1aa] hover:text-white"
                 }`}
               >
                 {link.label}
               </Link>
             </li>
           ))}
+          <li className="pt-4 border-t border-white/[0.08]">
+            <Link
+              href="/resume"
+              onClick={() => setIsOpen(false)}
+              className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#a855f7] text-white text-sm font-semibold"
+            >
+              <HiOutlineDocumentText size={16} />
+              <span>View / Print Resume</span>
+            </Link>
+          </li>
         </ul>
       </div>
+
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </>
   );
 }
